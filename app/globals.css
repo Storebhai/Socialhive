@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Futuristic holographic neon grids */
+  .cyber-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  }
+  .cyber-grid-fine {
+    background-size: 20px 20px;
+    background-image: 
+      linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+  }
+
+  /* Glassmorphism card treatments */
+  .glass-panel {
+    background: rgba(10, 15, 30, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+  }
+
+  .glass-panel-neon {
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.08);
+  }
+
+  /* Glowing text and buttons */
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.6), 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+
+  /* Core custom scrollbars for high tech look */
+  .custom-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scroll::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.4);
+  }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 9999px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.5);
+  }
+}
+
+/* Base custom interactive keyframes */
+@keyframes orb-float {
+  0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  33% { transform: translate(-8px, 12px) scale(1.05); filter: brightness(1.15); }
+  66% { transform: translate(10px, -6px) scale(0.95); filter: brightness(0.9); }
+  100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+}
+
+@keyframes holographic-scan {
+  0% { top: 0%; opacity: 0.1; }
+  50% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0.1; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+@keyframes grid-drift {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 40px 80px; }
+}
+
+.animate-orb-float-slow {
+  animation: orb-float 8s ease-in-out infinite;
+}
+
+.animate-orb-float-fast {
+  animation: orb-float 4s ease-in-out infinite;
+}
+
+.animate-scan {
+  position: relative;
+}
+.animate-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.8), transparent);
+  animation: holographic-scan 3s linear infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-grid-drift {
+  animation: grid-drift 24s linear infinite;
+}
